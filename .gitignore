@@ -1,0 +1,13 @@
+# Applies to every session folder
+node_modules/
+dist/
+coverage/
+
+# Real settings and passwords: never committed (the .example files are)
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+Thumbs.db
