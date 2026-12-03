@@ -1,6 +1,12 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import request from "supertest";
-import app from "../src/app.js";
+import path from "node:path";
+import { tmpdir } from "node:os";
+import { createApp } from "../src/app.js";
+import { createFileBookRepository } from "../src/repositories/book.file-repository.js";
+
+const file = path.join(tmpdir(), `books-test-${Date.now()}.json`);
+const app = createApp({ books: createFileBookRepository(file) });
 
 describe("Express Application", () => {
   it("GET /api/health returns 200", async () => {
@@ -16,7 +22,7 @@ describe("Express Application", () => {
 
     expect(response.body).toEqual({
       status: "ok",
-      message: "API is running"
+      message: "API is running",
     });
   });
 
@@ -26,7 +32,7 @@ describe("Express Application", () => {
 
     expect(response.status).toBe(404);
     expect(response.body).toEqual({
-      error: "Route not found"
+      error: "Route not found",
     });
   });
 });
