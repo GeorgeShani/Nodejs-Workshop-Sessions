@@ -17,11 +17,9 @@ Layer by layer. A request goes down through the layers and the answer comes back
 | Folder | Layer | Its one job |
 |---|---|---|
 | `src/routes` | routes | which method and URL go to which controller function |
-| `src/controllers` | controllers | check what came over HTTP, call the service, choose the
-status code |
+| `src/controllers` | controllers | check what came over HTTP, call the service, choose the status code |
 | `src/services` | services | the rules of the application, with no HTTP in them |
-| `src/repositories` | repositories | read and write the data; the only layer that knows
-where it lives |
+| `src/repositories` | repositories | read and write the data; the only layer that knows where it lives |
 | `src/middleware` | middleware | things every request passes through: logging, errors |
 | `src/schemas` | schemas | Zod schemas: what valid input looks like |
 
