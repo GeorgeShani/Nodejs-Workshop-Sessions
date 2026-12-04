@@ -15,13 +15,13 @@ At the end of every session the repository gets a **tag** (`session-01`, `sessio
 | 2 | 19 Nov | Async, and where it actually runs | [`session-02/`](session-02) | [`session-02`](https://github.com/GeorgeShani/Nodejs-Workshop-Sessions/tree/session-02) |
 | 3 | 24 Nov | Files and streams | [`session-03/`](session-03) | [`session-03`](https://github.com/GeorgeShani/Nodejs-Workshop-Sessions/tree/session-03) |
 | 4 | 26 Nov | HTTP from scratch | [`session-04/`](session-04) | [`session-04`](https://github.com/GeorgeShani/Nodejs-Workshop-Sessions/tree/session-04) |
-| 5 | 1 Dec | Express, in TypeScript | [`books-api/`](books-api) | `session-05` |
-| 6 | 3 Dec | REST design, validation, errors, and API safety | [`books-api/`](books-api) | `session-06` |
+| 5 | 1 Dec | Express, in TypeScript | [`books-api/`](books-api) | [`session-05`](https://github.com/GeorgeShani/Nodejs-Workshop-Sessions/tree/session-05) |
+| 6 | 3 Dec | REST design, validation, errors, and API safety | [`books-api/`](books-api) | [`session-06`](https://github.com/GeorgeShani/Nodejs-Workshop-Sessions/tree/session-06) |
 | 7 | 8 Dec | PostgreSQL and real persistence | [`books-api/`](books-api) | `session-07` |
 | 8 | 10 Dec | Authentication and JWT | [`books-api/`](books-api) | `session-08` |
 | 9 | 15 Dec | Testing with Vitest | [`books-api/`](books-api) | `session-09` |
 
-A tag exists from the day its session ends: until then, `session-07` and the later ones do not exist yet.
+A tag exists from the day its session ends: `session-07` and the later ones do not exist yet. The **recording** of every session is posted in the `#announcements` channel on Discord; if you cannot attend live, watch it, because each session builds on the one before.
 
 ## The Books API (sessions 5 to 9)
 
@@ -39,7 +39,7 @@ What each session adds:
 | Session | Added to the Books API |
 |---|---|
 | 5 | The project from the template, the four layers, books saved in a JSON file, a logging middleware, `GET` and `POST` routes |
-| 6 | Zod schemas for every input, one error shape for the whole API, `404`/`400`/`409`/`413` answers, CORS, a rate limit, a README with every endpoint |
+| 6 | Zod schemas for every input, one error shape for the whole API (`400`, `404` and `413` answers), CORS, a rate limit, a README with every endpoint |
 | 7 | PostgreSQL on [Neon](https://neon.com) instead of the file, migrations (`npm run db:migrate`), a `JOIN`, a transaction, parameterized queries |
 | 8 | Users: register and log in, passwords hashed with argon2, JWT tokens, routes that need a login, every user sees only their own books |
 | 9 | Tests with Vitest: unit tests, fake repositories, HTTP tests with supertest, and tests against a real test database |
@@ -64,6 +64,8 @@ npm install
 cp .env.example .env        # PowerShell: Copy-Item .env.example .env
 npm run dev
 ```
+
+From session 6 on, `.env` has a `CORS_ORIGIN`: the one web page allowed to call your API from a browser. Open your page at exactly that address, for example `http://127.0.0.1:5500` from VS Code's Live Server. `http://127.0.0.1:5500` and `http://localhost:5500` count as different origins.
 
 From session 7 on, the API needs a database:
 
