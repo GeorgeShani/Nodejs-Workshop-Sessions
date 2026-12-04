@@ -21,8 +21,9 @@ export function createFileBookRepository(file: string): BookRepository {
   }
 
   return {
-    async list() {
-      return readAll();
+    async list({ limit, offset }) {
+      const books = await readAll();
+      return books.slice(offset, offset + limit);
     },
 
     async get(id) {

@@ -1,55 +1,50 @@
-import type { Request, Response } from "express";
+import { z } from "zod";
+import { AppError } from "../errors.js";
+import { BookId, NewBook, Page } from "../schemas/book.schema.js";
 import type { BookService } from "../services/book.service.js";
+import type { Request, Response } from "express";
 
 // The controller layer: turns HTTP into function calls and back.
 // It reads req, calls the service, and chooses the status code.
 export function createBookController(service: BookService) {
   return {
-    // GET /api/books and GET /api/books?limit=2
+    // GET /api/books?limit=20&offset=0
     async list(req: Request, res: Response) {
-      const books = await service.list();
-      if (typeof req.query.limit !== "string") {
-        res.json(books);
-        return;
+      const page = Page.safeParse(req.query);
+      if (!page.success) {
+        throw new AppError(
+          400,
+          "invalid query",
+          z.flattenError(page.error).fieldErrors,
+        );
       }
 
-      const limit = Number(req.query.limit);
-      if (!Number.isInteger(limit) || limit < 1) {
-        res.status(400).json({ error: "limit must be a positive whole number" });
-        return;
-      }
-
-      res.json(books.slice(0, limit));
+      res.json(await service.list(page.data));
     },
 
     // GET /api/books/7
     async get(req: Request, res: Response) {
-      const id = Number(req.params.id);
-      if (!Number.isInteger(id)) {
-        res.status(400).json({ error: "id must be a whole number" });
-        return;
+      const id = BookId.safeParse(req.params.id);
+      if (!id.success) {
+        throw new AppError(400, "id must be a positive number");
       }
-
-      const book = await service.get(id);
-      if (!book) {
-        res.status(404).json({ error: "book not found" });
-        return;
-      }
-
-      res.json(book);
+      res.json(await service.get(id.data));
     },
 
     // POST /api/books with a JSON body
     async create(req: Request, res: Response) {
-      const { title, author } = req.body ?? {};
-      if (typeof title !== "string" || typeof author !== "string") {
-        res.status(400).json({ error: "title and author are required" });
-        return;
+      const parsed = NewBook.safeParse(req.body);
+      if (!parsed.success) {
+        throw new AppError(
+          400,
+          "invalid book",
+          z.flattenError(parsed.error).fieldErrors,
+        );
       }
 
-      const book = await service.create({ title, author });
+      const book = await service.create(parsed.data);
       res.status(201).location(`/api/books/${book.id}`).json(book);
-    }
+    },
   };
 }
 

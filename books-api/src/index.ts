@@ -4,7 +4,10 @@ import path from "node:path";
 
 // The only file that decides where the data really lives.
 const file = path.join(import.meta.dirname, "..", "data", "books.json");
-const app = createApp({ books: createFileBookRepository(file) });
+const app = createApp({
+  books: createFileBookRepository(file),
+  corsOrigin: process.env.CORS_ORIGIN
+});
 
 const PORT = Number(process.env.PORT) || 3000;
 
