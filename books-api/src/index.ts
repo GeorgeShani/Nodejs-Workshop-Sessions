@@ -1,11 +1,11 @@
 import { createApp } from "./app.js";
-import { createFileBookRepository } from "./repositories/book.file-repository.js";
-import path from "node:path";
+import { createPool } from "./db/pool.js";
+import { createPgBookRepository } from "./repositories/book.pg-repository.js";
 
 // The only file that decides where the data really lives.
-const file = path.join(import.meta.dirname, "..", "data", "books.json");
+const pool = createPool();
 const app = createApp({
-  books: createFileBookRepository(file),
+  books: createPgBookRepository(pool),
   corsOrigin: process.env.CORS_ORIGIN
 });
 

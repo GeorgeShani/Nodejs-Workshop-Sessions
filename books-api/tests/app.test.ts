@@ -1,12 +1,12 @@
+import pg from "pg";
 import { describe, expect, it } from "vitest";
 import request from "supertest";
-import path from "node:path";
-import { tmpdir } from "node:os";
 import { createApp } from "../src/app.js";
-import { createFileBookRepository } from "../src/repositories/book.file-repository.js";
+import { createPgBookRepository } from "../src/repositories/book.pg-repository.js";
 
-const file = path.join(tmpdir(), `books-test-${Date.now()}.json`);
-const app = createApp({ books: createFileBookRepository(file) });
+// These tests never reach a route that queries, and a pool only connects on
+// its first query. Session 9 replaces this with the fake repository
+const app = createApp({ books: createPgBookRepository(new pg.Pool) });
 
 describe("Express Application", () => {
   it("GET /api/health returns 200", async () => {
