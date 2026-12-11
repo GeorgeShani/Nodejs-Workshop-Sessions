@@ -26,7 +26,7 @@ export function createApp({ books, corsOrigin }: AppOptions) {
       limit: 100,
       standardHeaders: "draft-8",
       legacyHeaders: false,
-      message: { error: "Too many requestsm try again in a minute" },
+      message: { error: "Too many requests try again in a minute" },
     }),
   );
 
@@ -42,7 +42,7 @@ export function createApp({ books, corsOrigin }: AppOptions) {
   // Nothing above answered: unknown route
   app.use(notFound);
 
-  app.use(errorHandler); // always lasy
+  app.use(errorHandler); // always last
 
   return app;
 }
