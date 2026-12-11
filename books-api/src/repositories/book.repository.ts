@@ -9,10 +9,10 @@ export interface Book {
 }
 
 // The repository layer: the only part of the program that knows where books
-// are kept. Services talk to this interface, never to a file or a database
+// are kept. Every method takes the user: a query cannot forget whose books it reads.
 export interface BookRepository {
-  list(page: Page): Promise<Book[]>;
-  get(id: number): Promise<Book | undefined>;
-  create(input: NewBook): Promise<Book>;
+  list(userId: number, page: Page): Promise<Book[]>;
+  get(userId: number, id: number): Promise<Book | undefined>;
+  create(userId: number, input: NewBook): Promise<Book>;
 }
 

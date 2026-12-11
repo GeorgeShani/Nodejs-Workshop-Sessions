@@ -13,24 +13,24 @@ const SELECT_BOOKS = `
 // so nothing above this layer changes.
 export function createPgBookRepository(pool: pg.Pool): BookRepository {
   return {
-    async list({ limit, offset }) {
+    async list(userId, { limit, offset }) {
       const { rows } = await pool.query<Book>(
-        `${SELECT_BOOKS} ORDER BY b.id LIMIT $1 OFFSET $2`,
-        [limit, offset],
+        `${SELECT_BOOKS} WHERE b.user_id = $1 ORDER BY b.id LIMIT $2 OFFSET $3`,
+        [userId, limit, offset],
       );
       return rows;
     },
 
-    async get(id) {
+    async get(userId, id) {
       const { rows } = await pool.query<Book>(
-        `${SELECT_BOOKS} WHERE b.id = $1`,
-        [id]
+        `${SELECT_BOOKS} WHERE b.id = $1 AND b.user_id = $2`,
+        [id, userId]
       );
 
       return rows[0];
     },
 
-    async create(input) {
+    async create(userId, input) {
       const client = await pool.connect(); // one connection for the whole transaction
       try {
         await client.query("BEGIN");
@@ -43,10 +43,10 @@ export function createPgBookRepository(pool: pg.Pool): BookRepository {
         );
 
         const book = await client.query<{ id: number }>(
-          `INSERT INTO books (title, slug, author_id)
-           VALUES ($1, $2, $3)
+          `INSERT INTO books (title, slug, author_id, user_id)
+           VALUES ($1, $2, $3, $4)
            RETURNING id`,
-          [input.title, input.slug, author.rows[0]!.id] // RETURNING GIVES exactly one row
+          [input.title, input.slug, author.rows[0]!.id, userId] // RETURNING GIVES exactly one row
         );
 
         await client.query("COMMIT");

@@ -3,6 +3,7 @@ import { AppError } from "../errors.js";
 import { BookId, NewBook, Page } from "../schemas/book.schema.js";
 import type { BookService } from "../services/book.service.js";
 import type { Request, Response } from "express";
+import { currentUserId } from "../middleware/require-auth.js";
 
 // The controller layer: turns HTTP into function calls and back.
 // It reads req, calls the service, and chooses the status code.
@@ -19,7 +20,7 @@ export function createBookController(service: BookService) {
         );
       }
 
-      res.json(await service.list(page.data));
+      res.json(await service.list(currentUserId(req), page.data));
     },
 
     // GET /api/books/7
@@ -28,7 +29,7 @@ export function createBookController(service: BookService) {
       if (!id.success) {
         throw new AppError(400, "id must be a positive number");
       }
-      res.json(await service.get(id.data));
+      res.json(await service.get(currentUserId(req), id.data));
     },
 
     // POST /api/books with a JSON body
@@ -42,7 +43,7 @@ export function createBookController(service: BookService) {
         );
       }
 
-      const book = await service.create(parsed.data);
+      const book = await service.create(currentUserId(req), parsed.data);
       res.status(201).location(`/api/books/${book.id}`).json(book);
     },
   };
