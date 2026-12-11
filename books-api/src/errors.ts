@@ -1,4 +1,4 @@
-// An error we expect, with status code the client should get,
+// An error we expect, with status code the client should get.
 // Any layer may throw it; the error handler turns it into a response
 export class AppError extends Error {
   status: number;
