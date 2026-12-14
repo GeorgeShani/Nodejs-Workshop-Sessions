@@ -1,5 +1,12 @@
-
 import { defineConfig } from "vitest/config";
+
+// Read .env if there is one, so DATABASE_URL_TEST reaches the database test.
+// Variables that are already set win.
+try {
+  process.loadEnvFile();
+} catch {
+  // no .env: the database test is skipped
+}
 
 export default defineConfig({
   test: {

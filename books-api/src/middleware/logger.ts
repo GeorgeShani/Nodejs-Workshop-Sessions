@@ -2,6 +2,8 @@ import type { NextFunction, Request, Response } from "express";
 
 // Logs every request once its responce has been sent.
 export function logger(req: Request, res: Response, next: NextFunction) {
+  if (process.env.NODE_ENV === 'test') return next(); // quiet while testing
+  
   const start = performance.now();
 
   res.on("finish", () => {
